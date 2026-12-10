@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/icodehq/artiberth/main/schema/artiberth-v0.json",
+  "title": "Artiberth Manifest v0",
+  "description": "The v0 manifest for an Artiberth artifact. The filename is artiberth.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "entry"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$",
+      "description": "Scoped or unscoped artifact name, for example @acme/invoice-dashboard."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version."
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Entry file, typically index.html."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 280
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["db", "room", "sample"]
+      },
+      "default": []
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "files": {
+          "enum": ["none", "read", "write"],
+          "default": "none"
+        }
+      }
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "channel": {
+      "enum": ["stable", "beta", "canary"],
+      "default": "stable"
+    },
+    "integrity": {
+      "type": "string",
+      "pattern": "^sha256-[A-Za-z0-9+/]+={0,2}$"
+    }
+  }
+}

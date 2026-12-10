@@ -30,7 +30,7 @@ Artiberth is being designed as the missing distribution layer:
 
 ## Project status
 
-Artiberth is a **design draft, not a working product**. This repository currently contains the brand and this README. There is no CLI, registry, or runtime yet. Everything below describes the intended contract; commands, interfaces, and comparisons are targets for 0.1, not shipped behavior.
+Artiberth is a **design draft, not a working product**. This repository currently contains the brand, this README, and the v0 manifest schema. There is no CLI, registry, or runtime yet. Everything below describes the intended contract; commands, interfaces, and comparisons are targets for 0.1, not shipped behavior.
 
 Star or watch the repo to follow the first build.
 
@@ -149,7 +149,7 @@ The intended manifest is `artiberth.json` at the artifact root:
 
 ```json
 {
-  "$schema": "https://artiberth.dev/schema/artiberth/v0.json",
+  "$schema": "https://raw.githubusercontent.com/icodehq/artiberth/main/schema/artiberth-v0.json",
   "name": "@acme/invoice-dashboard",
   "version": "1.2.0",
   "entry": "index.html",
@@ -166,6 +166,8 @@ The intended manifest is `artiberth.json` at the artifact root:
 ```
 
 The manifest will be the contract. It will say what the artifact is, what it may touch, who published it, and which bytes are expected. The registry will sign it; the runtime will enforce it.
+
+The schema lives in this repository at [`schema/artiberth-v0.json`](schema/artiberth-v0.json); the `$schema` URL points to the raw file on GitHub.
 
 The filename is intentionally brand-specific: Artiberth stewards the format, while the specification and conformance tests will be open for anyone to implement.
 
