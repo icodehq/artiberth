@@ -1,0 +1,56 @@
+# OS
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Node / TypeScript
+node_modules/
+dist/
+build/
+out/
+.next/
+coverage/
+.nyc_output/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tests
+playwright-report/
+test-results/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Rust / WASM runtime (if used)
+target/
+
+# Local Artiberth state
+.artiberth/
+artiberth.local.*
+
+# Claude Code local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Logs and temporary files
+*.log
+tmp/
+.cache/
