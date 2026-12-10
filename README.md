@@ -149,6 +149,7 @@ The intended manifest is `artiberth.json` at the artifact root:
 
 ```json
 {
+  "$schema": "https://artiberth.dev/schema/artiberth/v0.json",
   "name": "@acme/invoice-dashboard",
   "version": "1.2.0",
   "entry": "index.html",
@@ -165,6 +166,8 @@ The intended manifest is `artiberth.json` at the artifact root:
 ```
 
 The manifest will be the contract. It will say what the artifact is, what it may touch, who published it, and which bytes are expected. The registry will sign it; the runtime will enforce it.
+
+The filename is intentionally brand-specific: Artiberth stewards the format, while the specification and conformance tests will be open for anyone to implement.
 
 ## Why now
 
@@ -200,7 +203,7 @@ Artiberth is designed as an open ecosystem, not a hosted store with an API:
 - **Open manifest and registry protocol.** Anyone will be able to implement a compatible registry or runtime.
 - **Open CLI and runtime.** They will be Apache-2.0; self-host or use the hosted service.
 - **Public and private registries.** Teams will be able to keep artifacts internal; the public registry is designed to federate.
-- **Neutral governance.** No single vendor will own the distribution layer or the update channel.
+- **Open specification, Artiberth-led.** Artiberth stewards the manifest and registry spec. The specification and conformance tests will be open; anyone can implement a compatible registry or runtime.
 - **Portable artifacts.** Leaving a host will not mean leaving your artifacts.
 
 The planned business model is open-core: the interfaces and core tools will be open; the hosted registry, enterprise controls, verification, and support will be paid.
